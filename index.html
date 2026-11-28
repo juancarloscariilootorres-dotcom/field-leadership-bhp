@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E65100" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Field Leadership BHP" />
+  <title>Field Leadership • BHP</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181A1D'/%3E%3Cpath d='M16 44L32 16l16 28H16z' fill='%23E65100'/%3E%3Ccircle cx='32' cy='36' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bhp-orange: #E65100;
+      --bhp-orange-dark: #BF360C;
+      --bhp-orange-light: #FF6D00;
+      --bhp-orange-soft: #FFF3E0;
+      --dark-bg: #181A1D;
+      --dark-surface: #22262B;
+      --card-bg: #FFFFFF;
+      --page-bg: #F1F3F5;
+      --text-main: #1F2429;
+      --text-muted: #5C6670;
+      --border-color: #DCE1E7;
+      --green-ok: #1B873F;
+      --green-bg: #E6F6EC;
+      --warn-bg: #FFF8E1;
+      --warn-border: #FFE082;
+      --warn-text: #7A4F01;
+      --danger-bg: #FDECEA;
+      --danger-border: #F5C2C7;
+      --danger-text: #842029;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-bottom: 36px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, #262A30 100%);
+      color: #FFFFFF;
+      padding: 16px 16px 18px;
+      border-bottom: 4px solid var(--bhp-orange);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: var(--bhp-orange);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      color: #C9D1D9;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFCC80;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .tool-btn {
+      background-color: #F8F9FA;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text-main);
+    }
+
+    .tool-btn strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tool-btn span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tool-btn.active {
+      background-color: var(--bhp-orange-soft);
+      border-color: var(--bhp-orange);
+      color: var(--bhp-orange-dark);
+      box-shadow: 0 0 0 1px var(--bhp-orange);
+    }
+
+    .tool-btn.active span {
+      color: var(--bhp-orange-dark);
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .input,
+    .select,
+    .textarea,
+    .output-box {
+      width: 100%;
+      border: 1.5px solid var(--border-color);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--bhp-orange);
+      box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.14);
+    }
+
+    .textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .control-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 9px;
+      background-color: #FAFBFD;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .control-chip input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--bhp-orange);
+      flex-shrink: 0;
+    }
+
+    .control-chip.checked {
+      background-color: var(--bhp-orange-soft);
+      border-color: var(--bhp-orange);
+      color: var(--bhp-orange-dark);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: #F3F5F7;
+      border: 1px solid #DCE1E7;
+      border-radius: 16px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip:active {
+      background: #FFE0B2;
+      color: var(--bhp-orange-dark);
+      border-color: var(--bhp-orange);
+    }
+
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .voice-status.listening {
+      color: var(--bhp-orange-dark);
+    }
+
+    .privacy-box {
+      background-color: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+
+    .privacy-box.clean {
+      background-color: var(--green-bg);
+      border-color: #B7E4C7;
+      color: var(--green-ok);
+    }
+
+    .privacy-box.alert {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .privacy-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--bhp-orange);
+      color: #FFFFFF;
+    }
+
+    .btn-dark {
+      background-color: var(--dark-bg);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: #ECEFF2;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .output-box {
+      background-color: #F8FAFC;
+      min-height: 180px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--dark-bg);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .tool-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="brand-badge">BHP • Minera Escondida</div>
+        <h1 class="app-title">Field Leadership</h1>
+        <p class="app-subtitle">OPS • CTP • OVCC • ACN • Privacidad RUT/Nombres</p>
+      </div>
+      <div class="status-pill" id="pwaStatus">PWA Lista</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="section-label">
+        <span>1. Herramienta de Liderazgo</span>
+        <span id="activeToolBadge">OPS</span>
+      </div>
+      <div class="tool-grid" id="toolGrid">
+        <button type="button" class="tool-btn active" data-tool="OPS">
+          <strong>OPS</strong>
+          <span>Obs. Preventiva</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="CTP">
+          <strong>CTP</strong>
+          <span>Control / Terreno</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="OVCC">
+          <strong>OVCC</strong>
+          <span>Controles Críticos</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="ACN">
+          <strong>ACN</strong>
+          <span>Acción / Cierre</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">
+        <span>2. Contexto Operacional</span>
+        <span>Turno / Equipo</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="areaInput">Área / Equipo / Línea</label>
+          <input
+            type="text"
+            id="areaInput"
+            class="input"
+            placeholder="Ej. Molino de Bolas #4 / Feeder #8 / CV-14"
+          />
+        </div>
+        <div class="field">
+          <label for="otInput">OT / Permiso / Folio</label>
+          <input
+            type="text"
+            id="otInput"
+            class="input"
+            placeholder="Ej. OT 510032916"
+          />
+        </div>
+        <div class="field">
+          <label for="turnoSelect">Turno</label>
+          <select id="turnoSelect" class="select">
+            <option value="Día (08:00 - 20:00)">Día (08:00 - 20:00)</option>
+            <option value="Noche (20:00 - 08:00)">Noche (20:00 - 08:00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="estadoSelect">Condición / Acción</label>
+          <select id="estadoSelect" class="select">
+            <option value="Verificado en terreno">Verificado en terreno</option>
+            <option value="Desviación corregida en el acto">Desviación corregida en el acto</option>
+            <option value="Trabajo detenido y normalizado">Trabajo detenido y normalizado</option>
+            <option value="Acción programada para seguimiento">Acción programada para seguimiento</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">
+        <span>3. Controles Críticos BHP Aplicables</span>
+        <span id="controlsCount">0 seleccionados</span>
+      </div>
+      <div class="controls-grid" id="controlsGrid">
+        <label class="control-chip">
+          <input type="checkbox" value="Aislación y Bloqueo de Energía (LOTO)" />
+          <span>Aislación y Bloqueo (LOTO)</span>
+        </label>
+        <label class="control-chip">
+          <input type="checkbox" value="Trabajo en Altura Física" />
+          <span>Trabajo en Altura</span>
+        </label>
+        <label class="control-chip">
+          <input type="checkbox" value="Espacios Confinados" />
+          <span>Espacios Confinados</span>
+        </label>
+        <label class="control-chip">
+          <input type="checkbox" value="Cargas Suspendidas y Maniobras de Izaje" />
+          <span>Cargas Suspendidas / Izaje</span>
+        </label>
+        <label class="control-chip">
+          <input type="checkbox" value="Equipos y Partes Móviles / Segregación" />
+          <span>Partes Móviles / Segregación</span>
+        </label>
+        <label class="control-chip">
+          <input type="checkbox" value="Sustancias Peligrosas / Gases / Polvo" />
+          <span>Sustancias Peligrosas / Gases</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">
+        <span>4. Observación o Hallazgo en Terreno</span>
+        <span>Voz o Texto</span>
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip" data-snippet="Se verifica bloqueo efectivo de energías y prueba de energía cero antes de intervenir.">+ LOTO y energía cero</button>
+        <button type="button" class="chip" data-snippet="Se corrige orden, aseo y demarcación perimetral del área de trabajo.">+ Segregación y orden</button>
+        <button type="button" class="chip" data-snippet="Se refuerza uso de arnés de seguridad y punto de anclaje certificado.">+ Altura y anclaje</button>
+        <button type="button" class="chip" data-snippet="Se acuerda acción inmediata en terreno y verificación al cierre del turno.">+ Cierre y seguimiento</button>
+      </div>
+
+      <textarea
+        id="notesInput"
+        class="textarea"
+        placeholder="Dicta o escribe lo observado en terreno (evita incluir RUT o nombres de personas)..."
+      ></textarea>
+
+      <div class="voice-bar">
+        <button type="button" class="btn btn-dark btn-sm" id="voiceBtn">
+          Dictar por voz
+        </button>
+        <span class="voice-status" id="voiceStatus">Micrófono listo (sin incluir datos personales)</span>
+      </div>
+
+      <div id="privacyBox" class="privacy-box clean">
+        Filtro de privacidad activo: no se detectan RUT ni nombres personales.
+        <div class="privacy-actions" id="privacyActions" style="display: none;">
+          <button type="button" class="btn btn-secondary btn-sm" id="sanitizeBtn">
+            Anonimizar RUT / Nombres
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="generateBtn">
+          Generar registro
+        </button>
+        <button type="button" class="btn btn-secondary" id="clearBtn">
+          Limpiar campos
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">
+        <span>5. Registro Generado</span>
+        <span id="charCount">0 caracteres</span>
+      </div>
+
+      <div id="outputBox" class="output-box">Completa los datos y presiona "Generar registro" para crear el reporte estructurado.</div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-dark" id="shareBtn">
+          Compartir
+        </button>
+        <button type="button" class="btn btn-secondary" id="copyBtn">
+          Copiar texto
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const state = {
+        tool: "OPS",
+        lastGeneratedText: ""
+      };
+
+      const toolMeta = {
+        OPS: {
+          title: "OBSERVACIÓN PREVENTIVA DE SEGURIDAD (OPS)",
+          focus: "Interacción de liderazgo, conducta segura y control de riesgos operacionales."
+        },
+        CTP: {
+          title: "CONTROL EN TERRENO / VERIFICACIÓN DE TAREA (CTP)",
+          focus: "Verificación de condiciones reales del entorno, herramientas, permisos y ejecución."
+        },
+        OVCC: {
+          title: "OBSERVACIÓN Y VERIFICACIÓN DE CONTROLES CRÍTICOS (OVCC)",
+          focus: "Validación de eficacia de controles críticos BHP frente a eventos de alto potencial."
+        },
+        ACN: {
+          title: "ACCIÓN CORRECTIVA / CIERRE DE HALLAZGO (ACN)",
+          focus: "Definición de acción de contención, responsable de rol/área y verificación de cierre."
+        }
+      };
+
+      const commonFirstNames = new Set([
+        "juan", "carlos", "pedro", "diego", "andres", "andrés", "francisco", "jaime",
+        "rodrigo", "cristian", "cristián", "luis", "jorge", "mario", "victor", "víctor",
+        "fernando", "marcelo", "claudio", "mauricio", "sebastian", "sebastián", "miguel",
+        "alejandro", "gonzalo", "pablo", "hector", "héctor", "eduardo", "ricardo", "manuel",
+        "jose", "josé", "antonio", "rafael", "daniel", "david", "ivan", "iván", "sergio",
+        "maria", "maría", "andrea", "paola", "camila", "daniela", "carolina", "valeria",
+        "francisca", "macarena", "constanza", "catalina", "claudia", "patricia", "alejandra",
+        "lorena", "ximena", "karina", "natalia", "veronica", "verónica", "angela", "ángela",
+        "octavio", "hans", "hanz", "gary", "eric", "erik", "julio", "german", "germán",
+        "jesus", "jesús", "michael", "millaray", "alonso"
+      ]);
+
+      const commonLastNames = new Set([
+        "carrillo", "torres", "silva", "vargas", "gonzalez", "gonzález", "rodriguez",
+        "rodríguez", "perez", "pérez", "soto", "contreras", "morales", "martinez",
+        "martínez", "lopez", "lópez", "araya", "espinoza", "fuentes", "hernandez",
+        "hernández", "flores", "castillo", "sepulveda", "sepúlveda", "munoz", "muñoz",
+        "valenzuela", "castro", "tapia", "erazo", "arriagada", "cubillo", "rubio", "lillo",
+        "belmar", "iglesias", "miranda", "vidal", "arjona", "carmona", "vera"
+      ]);
+
+      const els = {
+        toolGrid: document.getElementById("toolGrid"),
+        activeToolBadge: document.getElementById("activeToolBadge"),
+        areaInput: document.getElementById("areaInput"),
+        otInput: document.getElementById("otInput"),
+        turnoSelect: document.getElementById("turnoSelect"),
+        estadoSelect: document.getElementById("estadoSelect"),
+        controlsGrid: document.getElementById("controlsGrid"),
+        controlsCount: document.getElementById("controlsCount"),
+        notesInput: document.getElementById("notesInput"),
+        voiceBtn: document.getElementById("voiceBtn"),
+        voiceStatus: document.getElementById("voiceStatus"),
+        privacyBox: document.getElementById("privacyBox"),
+        privacyActions: document.getElementById("privacyActions"),
+        sanitizeBtn: document.getElementById("sanitizeBtn"),
+        generateBtn: document.getElementById("generateBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        outputBox: document.getElementById("outputBox"),
+        charCount: document.getElementById("charCount"),
+        shareBtn: document.getElementById("shareBtn"),
+        copyBtn: document.getElementById("copyBtn"),
+        toast: document.getElementById("toast"),
+        pwaStatus: document.getElementById("pwaStatus")
+      };
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function normalizeWord(word) {
+        return word
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function detectSensitiveData(text) {
+        const rutRegex = /\b\d{1,2}\.?\d{3}\.?\d{3}[-–.]?[0-9kK]\b/g;
+        const ruts = text.match(rutRegex) || [];
+
+        const nameMatches = [];
+        const pairRegex = /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})\b/g;
+        let match;
+        while ((match = pairRegex.exec(text)) !== null) {
+          const w1 = normalizeWord(match[1]);
+          const w2 = normalizeWord(match[2]);
+          if (commonFirstNames.has(w1) || commonLastNames.has(w1) || commonLastNames.has(w2)) {
+            nameMatches.push(match[0]);
+          }
+        }
+
+        const singleNameRegex = /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})\b/g;
+        while ((match = singleNameRegex.exec(text)) !== null) {
+          const raw = match[1];
+          const norm = normalizeWord(raw);
+          if (commonFirstNames.has(norm) && !nameMatches.some((n) => n.includes(raw))) {
+            nameMatches.push(raw);
+          }
+        }
+
+        return {
+          ruts: [...new Set(ruts)],
+          names: [...new Set(nameMatches)]
+        };
+      }
+
+      function sanitizeText(text) {
+        let cleaned = text.replace(/\b\d{1,2}\.?\d{3}\.?\d{3}[-–.]?[0-9kK]\b/g, "[RUT OMITIDO]");
+        const findings = detectSensitiveData(cleaned);
+        findings.names.forEach((name) => {
+          const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          cleaned = cleaned.replace(new RegExp(`\\b${escaped}\\b`, "g"), "[PERSONA OMITIDA]");
+        });
+        return cleaned;
+      }
+
+      function updatePrivacyUI() {
+        const combined = [
+          els.areaInput.value,
+          els.otInput.value,
+          els.notesInput.value
+        ].join(" ");
+
+        const findings = detectSensitiveData(combined);
+        const totalIssues = findings.ruts.length + findings.names.length;
+
+        if (totalIssues === 0) {
+          els.privacyBox.className = "privacy-box clean";
+          els.privacyBox.firstChild.textContent =
+            "Filtro de privacidad activo: sin detección de RUT ni nombres personales.";
+          els.privacyActions.style.display = "none";
+        } else {
+          const parts = [];
+          if (findings.ruts.length > 0) {
+            parts.push(`posible RUT (${findings.ruts.join(", ")})`);
+          }
+          if (findings.names.length > 0) {
+            parts.push(`posible nombre (${findings.names.join(", ")})`);
+          }
+          els.privacyBox.className = "privacy-box alert";
+          els.privacyBox.firstChild.textContent =
+            `Alerta de privacidad: se detectó ${parts.join(" y ")}. Evita registrar datos personales.`;
+          els.privacyActions.style.display = "flex";
+        }
+      }
+
+      function getSelectedControls() {
+        return Array.from(els.controlsGrid.querySelectorAll("input[type='checkbox']:checked")).map(
+          (cb) => cb.value
+        );
+      }
+
+      function updateControlsCount() {
+        const count = getSelectedControls().length;
+        els.controlsCount.textContent = `${count} ${count === 1 ? "seleccionado" : "seleccionados"}`;
+      }
+
+      function buildReport() {
+        const meta = toolMeta[state.tool];
+        const area = sanitizeText(els.areaInput.value.trim()) || "Área operativa no especificada";
+        const ot = sanitizeText(els.otInput.value.trim()) || "Sin OT/Folio indicado";
+        const turno = els.turnoSelect.value;
+        const estado = els.estadoSelect.value;
+        const controls = getSelectedControls();
+        const relato = sanitizeText(els.notesInput.value.trim()) || "Sin relato adicional registrado.";
+        const now = new Date().toLocaleString("es-CL", {
+          dateStyle: "short",
+          timeStyle: "short"
+        });
+
+        const controlsBlock =
+          controls.length > 0
+            ? controls.map((c) => `  • ${c}`).join("\n")
+            : "  • Ningún control crítico marcado";
+
+        return [
+          `========================================`,
+          `${meta.title}`,
+          `========================================`,
+          `Fecha/Hora : ${now}`,
+          `Turno      : ${turno}`,
+          `Área/Equipo: ${area}`,
+          `OT / Folio : ${ot}`,
+          `Estado     : ${estado}`,
+          `----------------------------------------`,
+          `Controles Críticos BHP:`,
+          controlsBlock,
+          `----------------------------------------`,
+          `Detalle en Terreno:`,
+          relato,
+          `----------------------------------------`,
+          `Enfoque: ${meta.focus}`,
+          `Privacidad: Sin RUT ni datos personales.`
+        ].join("\n");
+      }
+
+      function renderOutput(text) {
+        state.lastGeneratedText = text;
+        els.outputBox.textContent = text;
+        els.charCount.textContent = `${text.length} caracteres`;
+      }
+
+      els.toolGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tool-btn");
+        if (!btn) return;
+        els.toolGrid.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tool = btn.dataset.tool;
+        els.activeToolBadge.textContent = state.tool;
+      });
+
+      els.controlsGrid.addEventListener("change", (e) => {
+        const cb = e.target.closest("input[type='checkbox']");
+        if (!cb) return;
+        const chip = cb.closest(".control-chip");
+        if (chip) {
+          chip.classList.toggle("checked", cb.checked);
+        }
+        updateControlsCount();
+      });
+
+      document.querySelectorAll(".chip[data-snippet]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const snippet = chip.dataset.snippet;
+          const current = els.notesInput.value.trim();
+          els.notesInput.value = current ? `${current} ${snippet}` : snippet;
+          updatePrivacyUI();
+          els.notesInput.focus();
+        });
+      });
+
+      [els.areaInput, els.otInput, els.notesInput].forEach((input) => {
+        input.addEventListener("input", updatePrivacyUI);
+      });
+
+      els.sanitizeBtn.addEventListener("click", () => {
+        els.areaInput.value = sanitizeText(els.areaInput.value);
+        els.otInput.value = sanitizeText(els.otInput.value);
+        els.notesInput.value = sanitizeText(els.notesInput.value);
+        updatePrivacyUI();
+        if (state.lastGeneratedText) {
+          renderOutput(buildReport());
+        }
+        showToast("Datos personales anonimizados");
+      });
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isRecording = false;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "es-CL";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          isRecording = true;
+          els.voiceBtn.textContent = "Detener voz";
+          els.voiceStatus.textContent = "Escuchando en español (Chile)...";
+          els.voiceStatus.classList.add("listening");
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const existing = els.notesInput.value.trim();
+          els.notesInput.value = existing ? `${existing} ${transcript}` : transcript;
+          updatePrivacyUI();
+        };
+
+        recognition.onerror = (event) => {
+          showToast(`Voz: ${event.error || "no disponible"}`);
+        };
+
+        recognition.onend = () => {
+          isRecording = false;
+          els.voiceBtn.textContent = "Dictar por voz";
+          els.voiceStatus.textContent = "Micrófono listo";
+          els.voiceStatus.classList.remove("listening");
+        };
+
+        els.voiceBtn.addEventListener("click", () => {
+          if (isRecording) {
+            recognition.stop();
+          } else {
+            try {
+              recognition.start();
+            } catch (err) {
+              showToast("No se pudo iniciar el micrófono");
+            }
+          }
+        });
+      } else {
+        els.voiceBtn.addEventListener("click", () => {
+          showToast("Voz no soportada en este navegador; usa el micrófono del teclado");
+        });
+        els.voiceStatus.textContent = "Usa el micrófono del teclado si no aparece voz web";
+      }
+
+      els.generateBtn.addEventListener("click", () => {
+        const findings = detectSensitiveData(
+          `${els.areaInput.value} ${els.otInput.value} ${els.notesInput.value}`
+        );
+        if (findings.ruts.length > 0 || findings.names.length > 0) {
+          showToast("Revisa la alerta de privacidad antes de compartir");
+        }
+        renderOutput(buildReport());
+      });
+
+      els.clearBtn.addEventListener("click", () => {
+        els.areaInput.value = "";
+        els.otInput.value = "";
+        els.notesInput.value = "";
+        els.controlsGrid.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.checked = false;
+          cb.closest(".control-chip")?.classList.remove("checked");
+        });
+        updateControlsCount();
+        updatePrivacyUI();
+        renderOutput('Completa los datos y presiona "Generar registro" para crear el reporte estructurado.');
+        showToast("Campos limpiados");
+      });
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        return true;
+      }
+
+      els.copyBtn.addEventListener("click", async () => {
+        const text = state.lastGeneratedText || buildReport();
+        await copyToClipboard(text);
+        showToast("Registro copiado al portapapeles");
+      });
+
+      els.shareBtn.addEventListener("click", async () => {
+        const text = state.lastGeneratedText || buildReport();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `Field Leadership BHP - ${state.tool}`,
+              text: text
+            });
+            showToast("Compartido correctamente");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              showToast("Compartir cancelado");
+              return;
+            }
+          }
+        }
+        await copyToClipboard(text);
+        showToast("Texto copiado para pegar en WhatsApp o correo");
+      });
+
+      const manifestData = {
+        name: "Field Leadership BHP",
+        short_name: "Field BHP",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#181A1D",
+        theme_color: "#E65100",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23181A1D'/%3E%3Cpath d='M48 132L96 48l48 84H48z' fill='%23E65100'/%3E%3Ccircle cx='96' cy='108' r='12' fill='%23FFFFFF'/%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], {
+        type: "application/manifest+json"
+      });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
+
+      if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+        els.pwaStatus.textContent = "App Instalada";
+      }
+
+      updateControlsCount();
+      updatePrivacyUI();
+    })();
+  </script>
+</body>
+</html>
